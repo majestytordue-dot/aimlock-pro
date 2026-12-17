@@ -1,0 +1,227 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="AIMLOCK PRO - Free Fire sensitivity generator, HUD layouts and aim training.">
+<title>AIMLOCK PRO | MAJESTY MAMFE</title>
+<style>
+:root{--red:#ff3038;--bg:#090909;--panel:#171719;--line:#303034;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#351014 0%,#090909 55%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}
+.tag{color:#ff777d;border:1px solid #743034;border-radius:20px;padding:6px 10px;font-size:11px}
+main{max-width:1050px;margin:auto;padding:22px}
+.hero{padding:25px 0}.hero h1{font-size:clamp(30px,6vw,48px);margin:5px 0}.hero h1 span{color:var(--red)}
+.hero p,.muted{color:var(--muted);line-height:1.6}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 16px;background:var(--red);color:white;font-weight:800}
+button.secondary{background:#29292d;border:1px solid #444}
+nav button{background:#202024;border:1px solid #38383d}
+nav button.active{background:var(--red);border-color:var(--red)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:15px 0}
+h2{margin-top:0;font-size:22px}
+label{display:block;margin:14px 0 7px;font-weight:700}
+input,select{width:100%;padding:12px;background:#0d0d0f;color:white;border:1px solid #444;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:10px 0}
+.style{background:#101012;border:1px solid #414146;border-radius:9px;padding:11px;display:flex;align-items:center;gap:8px}
+.style input{width:auto;accent-color:var(--red)}
+.result{background:#0c0c0e;border:1px solid #553035;border-radius:10px;padding:15px;margin-top:15px}
+.values{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.value{background:#1a1a1e;border-radius:8px;padding:12px}
+.value strong{display:block;color:var(--red);font-size:25px;margin-top:5px}
+.hud{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hudbox{background:#101012;border:1px solid #45454a;border-radius:10px;padding:15px;text-align:center}
+.hudbox strong{display:block;color:var(--red);font-size:20px;margin-bottom:5px}
+.hidden{display:none!important}
+#target{width:85px;height:85px;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#ff3038 10% 40%,#8a0000 43% 100%);position:absolute;display:none;cursor:crosshair;box-shadow:0 0 25px #ff3038}
+.arena{height:300px;background:#080809;border:1px solid #39393d;border-radius:12px;position:relative;overflow:hidden}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid var(--line);margin-top:35px}
+footer strong{color:var(--red)}
+.small{font-size:12px;color:#999}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AIMLOCK <span>PRO</span></div>
+ <div class="tag">FREE FIRE GAMING TOOL</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="tag">AIM BETTER. PLAY SMARTER.</div>
+  <h1>WELCOME TO <span>AIMLOCK PRO</span></h1>
+  <p>Your Free Fire companion for sensitivity recommendations, HUD layouts and aim training.</p>
+ </section>
+
+ <nav>
+  <button class="active" data-tab="sensi">Sensi Generator</button>
+  <button data-tab="hud">HUD Generator</button>
+  <button data-tab="trainer">Aim Trainer</button>
+  <button data-tab="about">About</button>
+ </nav>
+
+ <section id="sensi" class="tab">
+  <div class="panel">
+   <h2>🎯 Sensitivity Generator</h2>
+   <p class="muted">Choose your device and select one or more gameplay styles.</p>
+   <div class="grid">
+    <div><label>Device type</label><select id="device"><option>Android</option><option>iPhone</option></select></div>
+    <div><label>RAM</label><select id="ram"><option value="2">2 GB</option><option value="3">3 GB</option><option value="4" selected>4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option><option value="12">12 GB or more</option></select></div>
+    <div><label>Screen refresh rate</label><select id="refresh"><option value="60">60 Hz</option><option value="90">90 Hz</option><option value="120">120 Hz</option><option value="144">144 Hz</option></select></div>
+    <div><label>Phone model (optional)</label><input id="model" placeholder="e.g. Samsung A15"></div>
+   </div>
+   <label>Choose gameplay styles (select multiple)</label>
+   <div class="styles">
+    <label class="style"><input type="checkbox" name="style" value="one"> One-Tap Headshot</label>
+    <label class="style"><input type="checkbox" name="style" value="drag"> Drag Headshot</label>
+    <label class="style"><input type="checkbox" name="style" value="rush"> Rusher</label>
+    <label class="style"><input type="checkbox" name="style" value="sniper"> Sniper</label>
+    <label class="style"><input type="checkbox" name="style" value="support"> Support / Mid-Range</label>
+    <label class="style"><input type="checkbox" name="style" value="balanced" checked> Balanced</label>
+    <label class="style"><input type="checkbox" name="style" value="movement"> Movement / Close Combat</label>
+   </div>
+   <button onclick="generateSensi()">GENERATE MY SENSITIVITY</button>
+   <div id="sensiResult" class="result hidden">
+    <h3>Your recommended settings</h3>
+    <div class="values" id="values"></div>
+    <p class="small" id="profile"></p>
+    <button class="secondary" onclick="copySensi()">COPY SETTINGS</button>
+   </div>
+   <p class="small">These are starting recommendations, not guaranteed headshots. Test and adjust them in Free Fire.</p>
+  </div>
+ </section>
+
+ <section id="hud" class="tab hidden">
+  <div class="panel">
+   <h2>🕹️ HUD Layout Generator</h2>
+   <p class="muted">Choose how many fingers you use to play.</p>
+   <label>Finger setup</label>
+   <select id="fingers">
+    <option value="2">2 Finger</option><option value="3">3 Finger</option><option value="4">4 Finger</option>
+   </select>
+   <button onclick="generateHud()">GENERATE HUD</button>
+   <div id="hudResult" class="result hidden"></div>
+  </div>
+ </section>
+
+ <section id="trainer" class="tab hidden">
+  <div class="panel">
+   <h2>🔥 Aim Training Challenge</h2>
+   <p class="muted">Hit as many targets as possible in 30 seconds.</p>
+   <div class="grid">
+    <div class="value">Time<strong id="time">30</strong></div>
+    <div class="value">Hits<strong id="hits">0</strong></div>
+    <div class="value">Accuracy<strong id="accuracy">0%</strong></div>
+   </div>
+   <p><button id="start" onclick="startGame()">START TRAINING</button></p>
+   <div class="arena" id="arena"><div id="target" onclick="hitTarget()"></div></div>
+   <p class="small" id="gameMessage">Press Start Training to begin.</p>
+  </div>
+ </section>
+
+ <section id="about" class="tab hidden">
+  <div class="panel">
+   <h2>About AIMLOCK PRO</h2>
+   <p>AIMLOCK PRO is a Free Fire companion designed to help players explore sensitivity settings, practice aiming and plan their HUD layouts.</p>
+   <h3>Created by <span style="color:#ff3038">MAJESTY MAMFE</span></h3>
+   <p class="muted">Built for the gaming community. Play fair, practice hard and improve your skills.</p>
+  </div>
+ </section>
+</main>
+<footer>
+ <strong>AIMLOCK PRO</strong><br>
+ Created by MAJESTY MAMFE<br>
+ <span class="small">Fan-made companion tool. Not affiliated with Garena or Free Fire.</span>
+</footer>
+
+<script>
+document.querySelectorAll("nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.add("hidden"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.tab).classList.remove("hidden");
+ });
+});
+
+let lastSettings={};
+function generateSensi(){
+ const selected=[...document.querySelectorAll('input[name="style"]:checked')].map(x=>x.value);
+ if(!selected.length){alert("Please select at least one gameplay style.");return;}
+ const ram=Number(document.getElementById("ram").value);
+ const refresh=Number(document.getElementById("refresh").value);
+ let base={general:180,red:175,two:165,four:155,sniper:90,free:140};
+ const profiles={
+  one:{general:8,red:10,two:5,four:0,sniper:-10,free:0},
+  drag:{general:5,red:8,two:5,four:0,sniper:-5,free:0},
+  rush:{general:8,red:5,two:0,four:-5,sniper:-10,free:5},
+  sniper:{general:-10,red:-5,two:0,four:8,sniper:15,free:-5},
+  support:{general:0,red:0,two:5,four:8,sniper:5,free:0},
+  balanced:{general:0,red:0,two:0,four:0,sniper:0,free:0},
+  movement:{general:8,red:3,two:0,four:-5,sniper:-10,free:10}
+ };
+ selected.forEach(s=>Object.keys(base).forEach(k=>base[k]+=profiles[s][k]/selected.length));
+ const performance=(ram<=3?-8:ram>=8?3:0)+(refresh>=120?3:0);
+ Object.keys(base).forEach(k=>base[k]=Math.max(0,Math.min(200,Math.round(base[k]+(k==="sniper"?performance/2:performance)))));
+ lastSettings=base;
+ const labels={general:"General",red:"Red Dot",two:"2x Scope",four:"4x Scope",sniper:"Sniper Scope",free:"Free Look"};
+ document.getElementById("values").innerHTML=Object.keys(base).map(k=>`<div class="value">${labels[k]}<strong>${base[k]}</strong></div>`).join("");
+ document.getElementById("profile").textContent="Styles: "+selected.join(", ")+" | Device: "+document.getElementById("device").value+" | "+document.getElementById("model").value;
+ document.getElementById("sensiResult").classList.remove("hidden");
+}
+function copySensi(){
+ const text=Object.entries(lastSettings).map(([k,v])=>k+": "+v).join("\n");
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("Settings copied!"));
+ else alert(text);
+}
+function generateHud(){
+ const n=Number(document.getElementById("fingers").value);
+ const layouts={
+  2:[["Left thumb","Movement"],["Right thumb","Aim, fire, jump and crouch"]],
+  3:[["Left thumb","Movement"],["Right thumb","Aim and camera"],["Left index","Fire button"]],
+  4:[["Left thumb","Movement"],["Right thumb","Aim and camera"],["Left index","Fire and scope"],["Right index","Jump, crouch and gloo wall"]]
+ };
+ document.getElementById("hudResult").innerHTML="<h3>"+n+"-Finger Suggested Layout</h3><div class='hud'>"+layouts[n].map(x=>`<div class="hudbox"><strong>${x[0]}</strong>${x[1]}</div>`).join("")+"</div><p class='small'>Adjust button sizes and positions to suit your screen and comfort.</p>";
+ document.getElementById("hudResult").classList.remove("hidden");
+}
+let remaining=30,hitCount=0,shots=0,timer=null;
+function moveTarget(){
+ const arena=document.getElementById("arena"),target=document.getElementById("target");
+ target.style.left=Math.random()*(arena.clientWidth-90)+"px";
+ target.style.top=Math.random()*(arena.clientHeight-90)+"px";
+}
+function startGame(){
+ clearInterval(timer);remaining=30;hitCount=0;shots=0;
+ document.getElementById("hits").textContent="0";
+ document.getElementById("time").textContent="30";
+ document.getElementById("accuracy").textContent="0%";
+ document.getElementById("target").style.display="block";
+ document.getElementById("start").disabled=true;
+ document.getElementById("gameMessage").textContent="Go! Hit the targets!";
+ moveTarget();
+ timer=setInterval(()=>{
+  remaining--;document.getElementById("time").textContent=remaining;
+  if(remaining<=0){
+   clearInterval(timer);
+   document.getElementById("target").style.display="none";
+   document.getElementById("start").disabled=false;
+   document.getElementById("gameMessage").textContent="Finished! You hit "+hitCount+" targets.";
+  }
+ },1000);
+}
+function hitTarget(){
+ if(remaining<=0)return;
+ hitCount++;shots++;
+ document.getElementById("hits").textContent=hitCount;
+ document.getElementById("accuracy").textContent=Math.round(hitCount/shots*100)+"%";
+ moveTarget();
+}
+</script>
+</body>
+</html>
